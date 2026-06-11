@@ -1,0 +1,27 @@
+services:
+    postgres:
+        image: postgres:9.6
+        container_name: dev-database
+        restart: always
+        environment:
+            - POSTGRES_USER=postgres
+            - POSTGRES_PASSWORD=password
+            - POSTGRES_DB=fakedata
+            - POSTGRES_PORT=5432
+        ports:
+            - "5432:5432"
+        networks:
+            - mynet
+    fastapi:
+        container_name: cloudrun-api
+        build:
+          context: ./cloudrun-fastapi
+          dockerfile: DockerFile
+        ports:
+            - "8080:8080"
+        networks:
+            - mynet
+    
+networks:
+    mynet:
+        name: my-shared-db-network

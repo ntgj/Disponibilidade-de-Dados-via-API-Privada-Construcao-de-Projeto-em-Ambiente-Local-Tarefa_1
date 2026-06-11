@@ -1,0 +1,17 @@
+FROM python:3.14-slim
+
+RUN pip install poetry==2.3.2
+
+WORKDIR /cloudrun_fastapi
+
+COPY pyproject.toml poetry.lock ./
+COPY cloudrun_fastapi ./cloudrun_fastapi
+
+RUN touch README.md
+
+RUN poetry install
+
+EXPOSE 8080
+
+ENTRYPOINT ["poetry", "run", "fastapi", "run", "cloudrun_fastapi/app.py", "--port", "8080"]
+
